@@ -1,6 +1,6 @@
 ---
 Created: 2026-10-18
-Last-Modified: 2026-11-28
+Last-Modified: 2026-12-04
 SPDX-FileContributor: Arthit Suriyawongkul
 SPDX-FileCopyrightText: 2026-present Arthit Suriyawongkul
 SPDX-FileType: DOCUMENTATION
@@ -114,8 +114,9 @@ the URL and picks the standard named below.
 | pallets/flask | `https://github.com/pallets/flask` | CISA 2026, then NTIA and BSI TR-03183-2 | CISA 2026 13 of 14; NTIA 6 of 7; BSI 6 of 13, optional provided 0 of 2 |
 | ocf/sdk | `https://labs.etsi.org/rep/ocf/sdk` | CISA 2026, then NTIA and BSI TR-03183-2 | CISA 2026 12 of 14; NTIA 6 of 7; BSI 6 of 13, optional provided 0 of 2; a GitLab server (the repository redirects to `.git`) |
 
-Every row was measured again on 2026-11-28 with Pitloom 0.25.1 (the release this
-guide pins) and LicenseID 0.10.0 (the release it pins), and the OpenThai OCR row
+Every row was measured again on 2026-11-28 with Pitloom 0.25.1 and LicenseID 0.10.0,
+and on 2026-12-04 with Pitloom 0.25.2 (the release this guide pins) and LicenseID
+0.10.1 (the release it pins), which changed none of them. The OpenThai OCR row
 was moved to `OpenThai2.2-OCR-Text-20261127` (same counts as 2.1). Pitloom 0.25
 links a dependency's licence with `hasDeclaredLicense` (what the package states)
 where 0.24 used `hasConcludedLicense`: the CISA 2026 component licence rule is
