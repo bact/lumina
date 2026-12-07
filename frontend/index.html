@@ -9,7 +9,7 @@ SPDX-License-Identifier: Apache-2.0
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generate and check SBOMs against minimum elements standards | Lumina</title>
+<title>Generate and check SBOMs against minimum elements standards | Pitloom Web</title>
 <link rel="stylesheet" href="colors-and-type.css">
 <link rel="icon" href="assets/logo-mark-transparent.svg">
 <style>
@@ -133,7 +133,7 @@ function App() {
   // focus to its main landmark, so a screen reader announces where it landed.
   useEffect(() => {
     const heading = screen === "about" ? t("nav.about") : t(`screen.${screen}.title`);
-    document.title = `${heading} | Lumina`;
+    document.title = `${heading} | Pitloom Web`;
   }, [screen, locale]);
   useEffect(() => {
     if (!navigated.current) return;

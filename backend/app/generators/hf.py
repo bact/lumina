@@ -29,7 +29,7 @@ def generate_from_huggingface(model_source: str, output_path: str) -> None:
     from pitloom.assemble import generate_model_sbom
 
     note(
-        "lumina",
+        "pitloom-web",
         "info",
         f"Pitloom: generate_model_sbom() reads the Hugging Face Hub metadata of "
         f"{model_source} (no model files are downloaded)",

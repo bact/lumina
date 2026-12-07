@@ -247,7 +247,7 @@ function SarifScreen() {
 
   return (
     <ScreenFrame eyebrow={t("nav.sarif")} title={t("screen.sarif.title")}
-      intro="Choose or paste a SARIF 2.1.0 log made by a conformance checker. Nothing is re-checked: Lumina reads the log's results. The standard is taken from the log's rule ids.">
+      intro="Choose or paste a SARIF 2.1.0 log made by a conformance checker. Nothing is re-checked: Pitloom Web reads the log's results. The standard is taken from the log's rule ids.">
       <FilePicker id="sarif-file" label="Choose SARIF file" accept=".sarif,.json,application/json" file={file} disabled={running}
         onChange={(f) => { setEpoch(e => e + 1); setFile(f); check.reset(); }} />
       <ExampleFiles idPrefix="example-sarif" examples={EXAMPLE_SARIFS} disabled={running} epoch={epoch}

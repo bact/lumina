@@ -3,7 +3,7 @@
 # SPDX-FileType: SOURCE
 # SPDX-License-Identifier: Apache-2.0
 
-"""Lumina API -- FastAPI application."""
+"""Pitloom Web API -- FastAPI application."""
 
 import os
 import re
@@ -29,7 +29,7 @@ from .sarif_ingest import SarifIngestError, parse_sarif
 from .sbom_source import load_sbom
 
 app = FastAPI(
-    title="Lumina",
+    title="Pitloom Web",
     description="SBOM conformance checker API.",
     version="0.1.0",
 )
@@ -111,7 +111,7 @@ def health() -> dict[str, str]:
 
 @app.get("/api/v1/standards")
 def list_standards() -> dict[str, Any]:
-    """Return the standards Lumina knows, and whether the checker supports each."""
+    """Return the standards Pitloom Web knows, and whether the checker supports each."""
     return {
         "standards": [
             {"id": std_id, "ready": std_id in CHECKER_STANDARDS}
@@ -181,7 +181,7 @@ async def import_sarif(sarif: dict[str, Any], request: Request) -> SbomCheckResp
 
     Rule ids must be of the SBOM requirements ontology form and name one
     supported standard and edition; anything else is refused with 422 (see
-    :mod:`app.sarif_ingest`).  Lumina recognises ``ntia-conformance-checker``
+    :mod:`app.sarif_ingest`).  Pitloom Web recognises ``ntia-conformance-checker``
     as the producer name; any other producer is reported as ``external-sarif``.
     """
     declared = request.headers.get("content-length", "")

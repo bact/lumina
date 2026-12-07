@@ -69,7 +69,7 @@ function AboutScreen() {
       id: "ntia-conformance-checker",
       name: "NTIA Conformance Checker",
       role: "Conformance checker",
-      detail: "Runs every check (the G7, CISA 2026, FSCT and BSI rules are in the bact fork Lumina pins). Lumina turns its SARIF log into the result the screens show.",
+      detail: "Runs every check (the G7, CISA 2026, FSCT and BSI rules are in the bact fork Pitloom Web pins). Pitloom Web turns its SARIF log into the result the screens show.",
       href: "https://github.com/bact/ntia-conformance-checker",
     },
   ];
@@ -87,11 +87,11 @@ function AboutScreen() {
           </h1>
         </div>
         <p style={{ margin: "12px 0 0", fontSize: 15, color: "var(--ink-2)", lineHeight: 1.6, maxWidth: 640 }}>
-          Lumina is a web frontend for checking a Software Bill of Materials
+          Pitloom Web is a web frontend for checking a Software Bill of Materials
           (SBOM) against a minimum elements standard. The actual work is done
           by other open source tools: Pitloom generates the SBOM, the NTIA
           Conformance Checker runs the conformance check, and LicenseID helps
-          Pitloom name the licences it finds. Lumina brings them together and
+          Pitloom name the licences it finds. Pitloom Web brings them together and
           shows, rule by rule, whether the SBOM has the property each rule
           asks for. &mdash; <a href="https://pitloom.web.app/">https://pitloom.web.app/</a>
         </p>
@@ -149,7 +149,7 @@ function AboutScreen() {
               <Mono style={{ fontSize: 12, color: "var(--ink-3)" }}>SPDX: Apache-2.0</Mono>
             </div>
             <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.55 }}>
-              Lumina is open source. Use, modify, and redistribute under the
+              Pitloom Web is open source. Use, modify, and redistribute under the
               terms of the Apache License, Version 2.0. {" "}
               <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" style={inlineLinkStyle}>
                 Read the licence
@@ -208,7 +208,7 @@ function AboutScreen() {
       </section>
 
       <MarginNote title="A note">
-        Lumina is research software developed in the open.
+        Pitloom Web is research software developed in the open.
         Field mappings and standard citations track public guidance documents
         but still in development and are not legal advice
         -- verify against the canonical source before relying on a conformance result.

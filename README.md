@@ -7,7 +7,8 @@ SPDX-License-Identifier: CC0-1.0
 
 # Lumina
 
-A web demo for the [Pitloom] software bill of materials (SBOM) generator.
+The code of **Pitloom Web** (<https://pitloom.web.app/>), a web demo for the
+[Pitloom] software bill of materials (SBOM) generator.
 
 📢 **News:** We were demoed at the [ETSI Security Conference 2026](https://www.etsi.org/posters-demo-presenters/implementing-ai-supply-chain-transparency-using-g7-software-bill-of-materials-for-ai-and-spdx-3/)!
 

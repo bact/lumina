@@ -30,7 +30,7 @@ function Icon({ name, size = 16, className = "", style = {} }) {
 function Logo({ size = 22 }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "baseline", fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: size, letterSpacing: "-0.028em", color: "var(--ink)", lineHeight: 1 }}>
-      lumina
+      pitloom web
       <span style={{ display: "inline-block", width: size * 0.22, height: size * 0.22, background: "var(--shu)", marginLeft: 2 }} />
     </span>
   );

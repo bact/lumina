@@ -37,7 +37,7 @@ def _pitloom_logging() -> None:
 
 def test_note_outside_a_generation_does_nothing() -> None:
     """Generators call note() without a log in hand; it is a no-op outside a run."""
-    note("lumina", "info", "nobody is listening")  # must not raise
+    note("pitloom-web", "info", "nobody is listening")  # must not raise
 
 
 def test_a_multi_line_message_is_one_log_line_per_line() -> None:
@@ -53,7 +53,7 @@ def test_a_multi_line_message_is_one_log_line_per_line() -> None:
 def test_the_temporary_directory_is_hidden() -> None:
     """The server's temporary directory path is not shown to the user."""
     log = GenerationLog()
-    log.add("lumina", "info", f"cloning into {tempfile.gettempdir()}/lumina-clone-x")
+    log.add("pitloom-web", "info", f"cloning into {tempfile.gettempdir()}/lumina-clone-x")
     assert log.finish()[0].message == "cloning into <tmp>/lumina-clone-x"
 
 
@@ -117,7 +117,7 @@ def test_recording_stops_after_the_context_exits() -> None:
     with recording(log):
         pass
     logging.getLogger("pitloom.x").warning("late")
-    note("lumina", "info", "late")
+    note("pitloom-web", "info", "late")
     assert not log.finish()
 
 
@@ -127,7 +127,7 @@ def test_the_response_carries_the_log_in_order(
     """Lumina's steps and Pitloom's records interleave in the order they happened."""
 
     def fake_generate(_url: str, sbom_path: str) -> None:
-        note("lumina", "info", "$ git clone ...")
+        note("pitloom-web", "info", "$ git clone ...")
         logging.getLogger("pitloom.x").info("MODEL=m: named after its file")
         shutil.copy(SPDX3_FIXTURE, sbom_path)
 
@@ -135,10 +135,10 @@ def test_the_response_carries_the_log_in_order(
     response = generate.generate_and_check("https://example.org/r", "ntia")
     assert response.generation_log is not None
     assert [(line.source, line.message) for line in response.generation_log] == [
-        ("lumina", "Generating an SBOM for https://example.org/r"),
-        ("lumina", "$ git clone ..."),
+        ("pitloom-web", "Generating an SBOM for https://example.org/r"),
+        ("pitloom-web", "$ git clone ..."),
         ("pitloom", "MODEL=m: named after its file"),
-        ("lumina", "Pitloom finished; reading the SBOM it wrote"),
+        ("pitloom-web", "Pitloom finished; reading the SBOM it wrote"),
     ]
     assert [line.elapsed_ms for line in response.generation_log] == sorted(
         line.elapsed_ms for line in response.generation_log
@@ -149,7 +149,7 @@ def test_a_failed_generation_keeps_its_log(monkeypatch: pytest.MonkeyPatch) -> N
     """The failure is the last line of the log, so the user sees why it stopped."""
 
     def failing(_url: str, _path: str) -> None:
-        note("lumina", "info", "$ git clone ...")
+        note("pitloom-web", "info", "$ git clone ...")
         raise GenerationError("git.clone-failed", "fatal: repository not found")
 
     monkeypatch.setattr(generate, "_generate", failing)

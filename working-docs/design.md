@@ -211,7 +211,7 @@ and no gap is reported.
 | `pitloom.generation-failed`, `pitloom.url-unsupported` | Lumina, Mode 1 | Pitloom failed, or the URL has no host |
 | `git.clone-failed`, `git.timeout`, `git.output-too-large`, `git.too-large`, `git.not-found`, `git.offline` | Pitloom, via Mode 1 | The clone failed, exceeded 600 s, produced too much output or took more than `LUMINA_MAX_CLONE_BYTES` of disk, or `git` is missing |
 | `git.url-invalid`, `git.ref-not-found`, `git.path-not-found`, `git.no-project`, `git.too-many-redirects` | Pitloom, via Mode 1 | A refused scheme or path, a branch or folder the repository does not have, no Python project in the folder (the message names the ones below it), or too many redirects |
-| `lumina.url-too-long`, `lumina.url-invalid`, `lumina.url-scheme-blocked`, `lumina.url-unresolvable`, `lumina.url-private-address` | Lumina, Mode 1 | The URL guard refused the URL: over 2048 characters, unparsable, not http/https, unresolvable, or resolving to a non-public address (unless the operator listed the host in `LUMINA_ALLOWED_PRIVATE_HOSTS`) |
+| `pitloom-web.url-too-long`, `pitloom-web.url-invalid`, `pitloom-web.url-scheme-blocked`, `pitloom-web.url-unresolvable`, `pitloom-web.url-private-address` | Lumina, Mode 1 | The URL guard refused the URL: over 2048 characters, unparsable, not http/https, unresolvable, or resolving to a non-public address (unless the operator listed the host in `LUMINA_ALLOWED_PRIVATE_HOSTS`) |
 
 ### SBOM source and rule evidence
 
@@ -406,7 +406,7 @@ JSON SBOM, per-rule `evidence`; Mode 1 also adds `generation_log`; Mode 3 sets
 - **Failure surfacing:** a refused URL or a failed clone or generation does not
   fail the job; it completes `done` with `execution_successful: false`, source
   `lumina-internal`, zeroed counts, and one `error` notification
-  (`lumina.url-*`, `git.*` or `pitloom.*`, see "Notifications"). Only an
+  (`pitloom-web.url-*`, `git.*` or `pitloom.*`, see "Notifications"). Only an
   unexpected exception marks the job `error`.
 
 ### Mode 2 — SBOM upload
