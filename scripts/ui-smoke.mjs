@@ -713,6 +713,10 @@ await page.waitForSelector("text=could not be checked", { timeout: 5000 }).catch
 body = await text();
 check(body.includes("The SBOM could not be checked") && body.includes("spdx.parsing-error") && !body.includes("Rules checked"),
   "Upload SBOM: an unreadable SBOM shows no counts, only why");
+// A colour transition would pass through low-contrast frames when a button is
+// enabled again after a check.
+check(await page.evaluate(() => [...document.querySelectorAll("main button[style]")].every(b => getComputedStyle(b).transitionDuration.split(",").every(d => parseFloat(d) === 0))),
+  "Upload SBOM: buttons change state without a colour transition");
 await shot("5b-upload-unreadable");
 
 // Nothing was checked: the banner says why. An SPDX 2 SBOM under a standard that

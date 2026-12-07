@@ -154,7 +154,7 @@ SbomSource
   line_count    : int                 # "\n"-separated lines of display
 
 LogLine
-  source        : "lumina" | "pitloom"
+  source        : "pitloom-web" | "pitloom"
   level         : "info" | "warning" | "error"
   message       : str
   elapsed_ms    : int                 # since the generation started
@@ -260,7 +260,7 @@ evidence.
 
 A generated result also carries `generation_log`: what the generator side did,
 in order, for a user who wants to see the working. Each line has a `source`
-(`lumina`: a step Lumina took; `pitloom`: a record Pitloom logged at INFO or
+(`pitloom-web`: a step Pitloom Web took; `pitloom`: a record Pitloom logged at INFO or
 above, including each redirect followed, the branch and folder used and every
 `git` command line), a `level` (`info`, `warning`, `error`), the `message` and `elapsed_ms`
 since the start. A failed generation keeps its log, ending with the error.
