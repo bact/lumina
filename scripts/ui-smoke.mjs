@@ -830,14 +830,14 @@ await nav("About");
 await page.waitForSelector("text=version 9.8.7");
 
 // Top bar: a plain-language title, whose link name contains it (label in name).
-const topTitle = "Generate and check SBOMs against minimum elements standards";
+const topTitle = "Pitloom Web — Generate and check SBOMs against minimum elements standards";
 check(await page.getByRole("banner").getByRole("link", { name: `${topTitle} -- go to main content` }).innerText() === topTitle,
   "Top bar: the visible title is the link, and its accessible name contains it");
 // Language switch: nav labels and the main label follow the locale.
 await page.getByRole("button", { name: /Language/ }).click();
 await page.getByRole("option", { name: /Deutsch/ }).click();
 check(await page.getByRole("navigation").getByRole("button", { name: "SBOM hochladen" }).isVisible(), "German nav labels");
-check((await page.getByRole("banner").innerText()).includes("SBOMs erzeugen und gegen Mindestelemente-Standards prüfen"), "German top bar title");
+check((await page.getByRole("banner").innerText()).includes("Pitloom Web — SBOMs erzeugen und gegen Mindestelemente-Standards prüfen"), "German top bar title");
 check((await page.getAttribute("main", "aria-label")) === "Ansicht Über", "German main landmark label");
 await shot("10-about-de");
 // The other locales: nav label, top bar title, main label and <html lang>.
@@ -850,7 +850,7 @@ for (const loc of LOCALES) {
   await page.getByRole("button", { name: /^[A-Z]{2}, / }).click();
   await page.getByRole("option", { name: loc.option }).click();
   check(await page.getByRole("navigation").getByRole("button", { name: loc.nav }).isVisible()
-      && (await page.getByRole("banner").innerText()).includes(loc.title)
+      && (await page.getByRole("banner").innerText()).includes(`Pitloom Web — ${loc.title}`)
       && (await page.getAttribute("main", "aria-label")) === loc.main
       && (await page.getAttribute("html", "lang")) === loc.lang,
     `Locale ${loc.lang}: nav label, top bar title, main label and html lang`);
