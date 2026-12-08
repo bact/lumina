@@ -1,6 +1,6 @@
 ---
 Created: 2026-10-18
-Last-Modified: 2026-12-04
+Last-Modified: 2026-12-08
 SPDX-FileContributor: Arthit Suriyawongkul
 SPDX-FileCopyrightText: 2026-present Arthit Suriyawongkul
 SPDX-FileType: DOCUMENTATION
@@ -11,7 +11,7 @@ SPDX-License-Identifier: CC0-1.0
 
 Step by step, from an empty machine to a working demo: set it up, warm it up
 the day before, run the demo script, and what to do when something fails.
-Lumina is the web page that shows what the conformance checker found in an
+Pitloom Web (this repository, Lumina) is the web page that shows what the conformance checker found in an
 SBOM. For the full deployment options (VM, Hugging Face Spaces, Cloud Run) see
 [INSTALL.md](../INSTALL.md).
 
@@ -28,7 +28,7 @@ LICENSE file from its text (a declared licence is read without it).
 | Docker Engine with Compose v2 (2.24 or later is needed only for the production override) | runs the two containers | `docker compose version` |
 | `git` | to get Lumina | `git --version` |
 | Internet during the first build | base images, Python packages, two pinned Git commits from `github.com/bact` (the checker and Pitloom) and the SPDX licence list | |
-| Internet during the demo, for the *Generate & check* screen only | Lumina clones a Git repository or reads a Hugging Face model's metadata | |
+| Internet during the demo, for the *Generate & check* screen only | Pitloom Web clones a Git repository or reads a Hugging Face model's metadata | |
 | Free ports 80 and 8000 | the page and the API | `ss -ltn` (Linux) or `lsof -i :80` (macOS) |
 | A modern browser (Chromium, Firefox or Safari) | the page | |
 
@@ -179,12 +179,12 @@ and the SARIF log the checker made from it for the G7 SBOM for AI standard.
    does not carry the SBOM text.)
 4. **Generate & check, a model with a dataset** (needs internet). Click
    the card *distilbert/distilbert-base-cased-distilled-squad* (or paste its URL from
-   the table above), then *Generate & check*. Lumina generates the SBOM with Pitloom from the Hub
+   the table above), then *Generate & check*. Pitloom Web generates the SBOM with Pitloom from the Hub
    metadata (no weights are downloaded) and checks it. Point out the model's
    Apache-2.0 licence, the dataset `squad` with its own licence (CC-BY-SA-4.0,
    read from the dataset's card) and the `trainedOn` link between them. Open the
    *Generator log* tab to show what the server did. In the result, *SBOM author*
-   is Lumina (a software agent: it ran Pitloom) and *SBOM tool name* is Pitloom.
+   is Pitloom Web (a software agent: it ran Pitloom) and *SBOM tool name* is Pitloom.
    Then click the card *microsoft/phi-4*: a
    model with no dataset. Its parameter count comes from the Safetensors summary
    on the Hub; no weights are downloaded. The *Generator log* says so: it reads the Hub metadata and downloads no model files.
@@ -232,8 +232,8 @@ sbomcheck -s spdx3 -c g7ai -r sarif -o model.g7ai.sarif.json model.spdx3.json
 | `port is already allocated` for 80 | another web server runs on the machine: stop it, or change `"80:80"` in `docker-compose.yml` and open that port |
 | the build fails on a `git+https://github.com/...` line | the machine cannot reach GitHub: check the network or proxy settings of Docker |
 | the page loads but every check says "Could not complete" | read `docker compose logs api`; the page shows the server's message |
-| *Generate & check* says the URL is refused | Lumina only accepts public `http(s)` addresses; a private or local address is refused on purpose (name one trusted host in `LUMINA_ALLOWED_PRIVATE_HOSTS` for the `api` service, or set `LUMINA_ALLOW_PRIVATE_URLS=1` only on a trusted network) |
-| a Git URL of a private repository fails | Lumina clones without credentials, so only public repositories work |
+| *Generate & check* says the URL is refused | Pitloom Web only accepts public `http(s)` addresses; a private or local address is refused on purpose (name one trusted host in `LUMINA_ALLOWED_PRIVATE_HOSTS` for the `api` service, or set `LUMINA_ALLOW_PRIVATE_URLS=1` only on a trusted network) |
+| a Git URL of a private repository fails | Pitloom Web clones without credentials, so only public repositories work |
 | a Git URL fails with `git.too-large` | The repository takes more than `LUMINA_MAX_CLONE_BYTES` (default 512 MiB) of disk; pick a smaller one, or raise the setting on the `api` service |
 | a Hugging Face URL is slow or fails | Hub rate limits without a token; wait, or export `HF_TOKEN` for the `api` service (which also lets Lumina read private models: do not do this on a public instance), or go on to the next step |
 | after updating, results look old | pip keeps an already installed package of the same version number even when the checker's pinned commit changed: rebuild with `docker compose build --no-cache api`, or in a virtual environment run `pip install --force-reinstall --no-deps -r requirements.txt` for the two pinned lines |

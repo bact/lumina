@@ -1,6 +1,6 @@
 ---
 Created: 2026-05-26
-Last-Modified: 2026-11-06
+Last-Modified: 2026-12-08
 SPDX-FileContributor: Arthit Suriyawongkul
 SPDX-FileCopyrightText: 2026-present Arthit Suriyawongkul
 SPDX-FileType: DOCUMENTATION
@@ -9,7 +9,8 @@ SPDX-License-Identifier: CC0-1.0
 
 # Lumina design
 
-Lumina is a web-based software bill of materials (SBOM) conformance checker.
+Lumina (the site calls itself Pitloom Web) is a web-based software bill of
+materials (SBOM) conformance checker.
 For a chosen minimum elements standard it shows, rule by rule, whether the SBOM has the
 property each rule asks for. "Present" means the property exists, not that its
 value is right. The web UI shows only what the API returns; it has no sample
@@ -394,7 +395,7 @@ JSON SBOM, per-rule `evidence`; Mode 1 also adds `generation_log`; Mode 3 sets
     URL is checked (length, scheme, host) before it is logged, and logged with
     its credentials masked, control characters escaped and cut at 200
     characters.
-  Both record Lumina as the SBOM's author (a software agent in `createdBy`) and Pitloom as the tool (`createdUsing`); Lumina is never the scanned project's supplier.
+  Both record Pitloom Web as the SBOM's author (a software agent in `createdBy`) and Pitloom as the tool (`createdUsing`); Pitloom Web is never the scanned project's supplier.
 - **Sync model:** asynchronous via the job queue (see
   [Background job execution](#background-job-execution)). Stage 0/1 runs the
   job in-process; Stage 2 can move it to a worker without changing this

@@ -54,9 +54,9 @@ const EXAMPLE_SBOMS = [
   { subject: "tiny", file: "phi-tiny-random.spdx3.json", standard: "g7ai",
     note: "made by Pitloom from a tiny test model file" },
   { subject: "phi4", file: "phi-4.spdx3.json", standard: "g7ai",
-    note: "made by Pitloom from the Hub metadata on 2026-10-20" },
+    note: "made by Pitloom from the Hub metadata on 2026-12-08" },
   { subject: "qwengguf", file: "qwen2.5-0.5b-instruct-gguf.spdx3.json", standard: "g7ai",
-    note: "made by Pitloom from the Hub metadata on 2026-10-20" },
+    note: "made by Pitloom from the Hub metadata on 2026-12-08" },
   { subject: "chainguard", file: "chainguard-image.spdx.json", standard: "ntia",
     note: "an SPDX 2 JSON SBOM made by apko" },
 ].map(ex => ({ ...ex, key: ex.file }));
