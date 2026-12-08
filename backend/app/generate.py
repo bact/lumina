@@ -311,6 +311,9 @@ def _generate(artifact_url: str, sbom_path: str) -> None:
     else:
         # Any other URL with a host is treated as a Git repository
         # (GitHub, GitLab, Bitbucket, self-hosted, ...).
+        # Pitloom calls the guard for redirect targets only, not for the URL
+        # it is given: that one is checked here, before anything is fetched.
+        _ensure_public_http_url(artifact_url)
         generate_from_git(artifact_url, sbom_path, _ensure_public_http_url)
 
 

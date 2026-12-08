@@ -441,3 +441,30 @@ def test_the_git_generator_passes_the_cap_and_the_trust_to_pitloom(
     assert seen["url"] == "https://example.org/r.git"
     assert seen["max_download_bytes"] == 1048576
     assert seen["trust_model_files"] is trusted
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1/repo.git",
+        "http://169.254.169.254/latest/meta-data/",
+        "http://10.0.0.5/group/repo",
+        "https://[::1]/repo.git",
+    ],
+)
+def test_a_submitted_private_url_is_refused_before_anything_is_fetched(
+    monkeypatch: pytest.MonkeyPatch, url: str
+) -> None:
+    """The whole job refuses a non-public URL itself: Pitloom checks redirect
+    targets only, so the generator must never be reached."""
+    monkeypatch.delenv("LUMINA_ALLOW_PRIVATE_URLS", raising=False)
+    monkeypatch.delenv("LUMINA_ALLOWED_PRIVATE_HOSTS", raising=False)
+    fetched: list[str] = []
+    monkeypatch.setattr(
+        generate, "generate_from_git", lambda *args: fetched.append(args[0])
+    )
+    response = generate.generate_and_check(url, "ntia")
+    assert not fetched
+    assert [n.descriptor_id for n in response.run.notifications] == [
+        "pitloom-web.url-private-address"
+    ]
