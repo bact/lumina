@@ -35,9 +35,9 @@ class GenerationError(Exception):
 
 
 def creation_info() -> Any:
-    """Pitloom ``CreationMetadata`` naming Lumina as the SBOM's author.
+    """Pitloom ``CreationMetadata`` naming Pitloom Web as the SBOM's author.
 
-    Lumina ran Pitloom, so Lumina is the author (``createdBy``, a software
+    Pitloom Web ran Pitloom, so Pitloom Web is the author (``createdBy``, a software
     agent) and Pitloom, left at its default, is the tool (``createdUsing``).
     A software-agent creator is never the scanned project's supplier, so the
     project's supplier still comes from the project.
@@ -46,4 +46,4 @@ def creation_info() -> Any:
     # pylint: disable=import-outside-toplevel
     from pitloom.core.creation import CreationMetadata, Creator
 
-    return CreationMetadata(creators=[Creator(name="Lumina", type="software-agent")])
+    return CreationMetadata(creators=[Creator(name="Pitloom Web", type="software-agent")])

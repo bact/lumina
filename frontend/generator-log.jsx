@@ -17,7 +17,7 @@ const formatElapsed = (ms) => `${(ms / 1000).toFixed(1)}s`;
 // The log as plain text, for copying: "  0.4s  pitloom  WARNING  message".
 function generatorLogText(lines) {
   return lines
-    .map(l => `${formatElapsed(l.elapsed_ms).padStart(7)}  ${l.source.padEnd(7)}  ${l.level.toUpperCase().padEnd(7)}  ${l.message}`)
+    .map(l => `${formatElapsed(l.elapsed_ms).padStart(7)}  ${l.source.padEnd(11)}  ${l.level.toUpperCase().padEnd(7)}  ${l.message}`)
     .join("\n");
 }
 
@@ -35,8 +35,8 @@ function GeneratorLog({ lines }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div className="sbom-toolbar">
         <div style={{ fontSize: 12.5, color: "var(--ink-3)", maxWidth: "60ch" }}>
-          What the server did to generate this SBOM, in order. <Mono>lumina</Mono> lines are steps
-          Lumina took, <Mono>pitloom</Mono> lines are the generator's INFO, WARNING and ERROR log
+          What the server did to generate this SBOM, in order. <Mono>pitloom-web</Mono> lines are steps
+          Pitloom Web took, <Mono>pitloom</Mono> lines are the generator's INFO, WARNING and ERROR log
           records: each redirect followed, the branch and folder used, the git commands.
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>

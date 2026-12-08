@@ -32,18 +32,18 @@ SPDX3_FIXTURE = Path(__file__).parent / "fixtures" / "sbom" / "spdx3_g7ai.json"
 @pytest.mark.parametrize(
     "url,descriptor",
     [
-        ("file:///etc/passwd", "lumina.url-scheme-blocked"),
-        ("ssh://git@github.com/x/y.git", "lumina.url-scheme-blocked"),
-        ("ftp://example.org/repo", "lumina.url-scheme-blocked"),
-        ("not-a-url", "lumina.url-scheme-blocked"),
+        ("file:///etc/passwd", "pitloom-web.url-scheme-blocked"),
+        ("ssh://git@github.com/x/y.git", "pitloom-web.url-scheme-blocked"),
+        ("ftp://example.org/repo", "pitloom-web.url-scheme-blocked"),
+        ("not-a-url", "pitloom-web.url-scheme-blocked"),
         ("http://", "pitloom.url-unsupported"),
-        ("http://127.0.0.1/repo.git", "lumina.url-private-address"),
-        ("http://localhost/repo.git", "lumina.url-private-address"),
-        ("http://10.0.0.5/repo.git", "lumina.url-private-address"),
-        ("http://192.168.1.1/repo.git", "lumina.url-private-address"),
+        ("http://127.0.0.1/repo.git", "pitloom-web.url-private-address"),
+        ("http://localhost/repo.git", "pitloom-web.url-private-address"),
+        ("http://10.0.0.5/repo.git", "pitloom-web.url-private-address"),
+        ("http://192.168.1.1/repo.git", "pitloom-web.url-private-address"),
         # Cloud metadata endpoint (link-local)
-        ("http://169.254.169.254/latest/meta-data/", "lumina.url-private-address"),
-        ("http://[::1]/repo.git", "lumina.url-private-address"),
+        ("http://169.254.169.254/latest/meta-data/", "pitloom-web.url-private-address"),
+        ("http://[::1]/repo.git", "pitloom-web.url-private-address"),
     ],
 )
 def test_blocked_urls(url: str, descriptor: str) -> None:
@@ -92,7 +92,7 @@ def test_allowed_private_hosts_are_exact_and_operator_set(
         return
     with pytest.raises(GenerationError) as excinfo:
         _ensure_public_http_url(url)
-    assert excinfo.value.descriptor_id == "lumina.url-private-address"
+    assert excinfo.value.descriptor_id == "pitloom-web.url-private-address"
     assert "LUMINA_ALLOWED_PRIVATE_HOSTS" in excinfo.value.message
 
 
@@ -103,13 +103,13 @@ def test_an_allowed_host_still_gets_the_scheme_and_length_checks(
     monkeypatch.setenv("LUMINA_ALLOWED_PRIVATE_HOSTS", "labs.etsi.org")
     with pytest.raises(GenerationError) as excinfo:
         _ensure_public_http_url("ftp://labs.etsi.org/x")
-    assert excinfo.value.descriptor_id == "lumina.url-scheme-blocked"
+    assert excinfo.value.descriptor_id == "pitloom-web.url-scheme-blocked"
 
 
 def test_creation_info_names_lumina_as_the_author_and_leaves_pitloom_the_tool() -> None:
     """Lumina ran Pitloom: Lumina is the author (a software agent), Pitloom the tool."""
     meta = creation_info()
-    assert [(c.name, c.type) for c in meta.creators] == [("Lumina", "software-agent")]
+    assert [(c.name, c.type) for c in meta.creators] == [("Pitloom Web", "software-agent")]
     assert meta.tools is None  # Pitloom's default: the tool "Pitloom"
 
 
@@ -143,14 +143,14 @@ def test_embedded_or_special_addresses_are_blocked(url: str) -> None:
     """IPv6 forms that embed a private IPv4, site-local and multicast addresses."""
     with pytest.raises(GenerationError) as excinfo:
         _ensure_public_http_url(url)
-    assert excinfo.value.descriptor_id == "lumina.url-private-address"
+    assert excinfo.value.descriptor_id == "pitloom-web.url-private-address"
 
 
 @pytest.mark.parametrize(
     ("url", "descriptor"),
     [
-        ("http://[::1", "lumina.url-invalid"),
-        ("https://example.org/" + "a" * 3000, "lumina.url-too-long"),
+        ("http://[::1", "pitloom-web.url-invalid"),
+        ("https://example.org/" + "a" * 3000, "pitloom-web.url-too-long"),
     ],
 )
 def test_odd_urls_are_refused_with_a_descriptor(url: str, descriptor: str) -> None:

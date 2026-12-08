@@ -10,6 +10,9 @@ the property the rule asks for.
 Full design rationale: `working-docs/design.md`.
 Frontend: `frontend/` (design tokens and assets live here too).
 
+The site calls itself **Pitloom Web**; Lumina is the repository's and code's
+name (settings, service, identifiers) and is not shown to visitors.
+
 The UI shows only real data from the backend: no sample or invented data,
 anywhere. A screen that has nothing to show from the API shows nothing.
 

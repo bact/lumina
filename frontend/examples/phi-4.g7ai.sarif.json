@@ -3791,14 +3791,14 @@
           "ruleId": "BOM-G7AI2026-SLP-002",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing system components."
+            "text": "Component 'microsoft/phi-4' is missing system components."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -3815,14 +3815,14 @@
           "ruleId": "BOM-G7AI2026-SLP-007",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing system data usage."
+            "text": "Component 'microsoft/phi-4' is missing system data usage."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -3839,14 +3839,14 @@
           "ruleId": "BOM-G7AI2026-SLP-008",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing system input/output properties."
+            "text": "Component 'microsoft/phi-4' is missing system input/output properties."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -3863,14 +3863,14 @@
           "ruleId": "BOM-G7AI2026-MDL-006",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing model description."
+            "text": "Component 'microsoft/phi-4' is missing model description."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -3887,14 +3887,14 @@
           "ruleId": "BOM-G7AI2026-MDL-007",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing model hash value."
+            "text": "Component 'microsoft/phi-4' is missing model hash value."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -3911,14 +3911,14 @@
           "ruleId": "BOM-G7AI2026-MDL-008",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing model hash algorithm."
+            "text": "Component 'microsoft/phi-4' is missing model hash algorithm."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -3935,14 +3935,14 @@
           "ruleId": "BOM-G7AI2026-MDL-010",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing model input/output properties."
+            "text": "Component 'microsoft/phi-4' is missing model input/output properties."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -3959,14 +3959,14 @@
           "ruleId": "BOM-G7AI2026-SP-002",
           "level": "error",
           "message": {
-            "text": "Component 'phi-4' is missing security compliance."
+            "text": "Component 'microsoft/phi-4' is missing security compliance."
           },
           "locations": [
             {
               "logicalLocations": [
                 {
-                  "name": "phi-4",
-                  "fullyQualifiedName": "https://spdx.org/spdxdocs/phi-4-457f2ff8-eca1-59b8-ad68-718b3714b429#AIPackage-phi-4-1",
+                  "name": "microsoft/phi-4",
+                  "fullyQualifiedName": "https://spdx.org/spdxdocs/microsoft%2Fphi-4-ba0499c4-b9a1-54ae-a172-ce753b45666c#AIPackage-microsoft%2Fphi-4-1",
                   "kind": "package"
                 }
               ],
@@ -4137,7 +4137,7 @@
           "BOM-G7AI2026-DP-006": "not-applicable",
           "BOM-G7AI2026-DP-008": "not-applicable"
         },
-        "systemJudgedByModel": "phi-4"
+        "systemJudgedByModel": "microsoft/phi-4"
       },
       "artifacts": [
         {

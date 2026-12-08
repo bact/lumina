@@ -134,20 +134,20 @@ const NTIA_RESULT = {
   embedded_sbom: null,
   sbom: SBOM,
   generation_log: [
-    { source: "lumina", level: "info", message: "Generating an SBOM for https://github.com/o/r", elapsed_ms: 0 },
+    { source: "pitloom-web", level: "info", message: "Generating an SBOM for https://github.com/o/r", elapsed_ms: 0 },
     { source: "pitloom", level: "info", message: "Git source: $ git -c http.followRedirects=false clone --depth 1 -- https://github.com/o/r <tmp>", elapsed_ms: 3 },
     { source: "pitloom", level: "warning", message: "FORMAT=gguf: mock log record", elapsed_ms: 1530 },
-    { source: "lumina", level: "info", message: "Pitloom finished; reading the SBOM it wrote", elapsed_ms: 2104 },
+    { source: "pitloom-web", level: "info", message: "Pitloom finished; reading the SBOM it wrote", elapsed_ms: 2104 },
   ],
 };
 const GEN_FAILED_RESULT = {
   conformance: { standard_id: "g7ai", source: "lumina-internal", total: 0, present: 0, missing: 0, unverified: 0, gaps: [], rules: [], system_judged_by_model: null },
-  run: { tool_name: "lumina", tool_version: "", generator: "", execution_successful: false, notifications: [{
+  run: { tool_name: "pitloom-web", tool_version: "", generator: "", execution_successful: false, notifications: [{
     level: "error", descriptor_id: "git.clone-failed", message: "fatal: repository not found" }] },
   embedded_sbom: null,
   generation_log: [
-    { source: "lumina", level: "info", message: "Generating an SBOM for https://github.com/o/gone", elapsed_ms: 0 },
-    { source: "lumina", level: "error", message: "[git.clone-failed] fatal: repository not found", elapsed_ms: 410 },
+    { source: "pitloom-web", level: "info", message: "Generating an SBOM for https://github.com/o/gone", elapsed_ms: 0 },
+    { source: "pitloom-web", level: "error", message: "[git.clone-failed] fatal: repository not found", elapsed_ms: 410 },
   ],
 };
 // The same SBOM checked against another standard (what POST /sbom/check returns
@@ -713,6 +713,10 @@ await page.waitForSelector("text=could not be checked", { timeout: 5000 }).catch
 body = await text();
 check(body.includes("The SBOM could not be checked") && body.includes("spdx.parsing-error") && !body.includes("Rules checked"),
   "Upload SBOM: an unreadable SBOM shows no counts, only why");
+// A colour transition would pass through low-contrast frames when a button is
+// enabled again after a check.
+check(await page.evaluate(() => [...document.querySelectorAll("main button[style]")].every(b => getComputedStyle(b).transitionDuration.split(",").every(d => parseFloat(d) === 0))),
+  "Upload SBOM: buttons change state without a colour transition");
 await shot("5b-upload-unreadable");
 
 // Nothing was checked: the banner says why. An SPDX 2 SBOM under a standard that
@@ -800,7 +804,7 @@ check(STANDARDS.every(r => body.includes(r.id)), "About: lists every standard th
 const depNames = await page.$$eval("#about-deps-h + * > div", els => els.map(e => e.querySelector(":scope > div > div").textContent));
 check(JSON.stringify(depNames) === JSON.stringify(["Pitloom", "LicenseID", "NTIA Conformance Checker"]), `About: major dependencies in order (${depNames})`);
 check(/web frontend/i.test(body) && /Pitloom generates the SBOM/.test(body) && /NTIA\s+Conformance Checker runs the conformance check/.test(body) && /LicenseID helps\s+Pitloom/.test(body),
-  "About: the intro says Lumina is a web frontend and names who does the work");
+  "About: the intro says Pitloom Web is a web frontend and names who does the work");
 // Each dependency shows the version the API reports; one installed from a Git
 // commit shows the short commit, not the development build string.
 await page.waitForSelector("text=version 9.8.7");
@@ -857,13 +861,13 @@ check(JSON.stringify(await page.getByRole("option").allInnerTexts()) === JSON.st
   "Language picker: each option is named by its visible text (native name, then English name)");
 await page.keyboard.press("Escape");
 // Each screen's heading follows the locale: generate, upload, sarif, about.
-// innerText puts a space after the inline logo, so "lumina?" reads "lumina ?".
+// innerText puts a space after the inline logo, so "web?" reads "web ?".
 const TITLES = {
-  de: ["Repository oder Modell prüfen", "SBOM-Datei prüfen", "SARIF-Konformitätsprotokoll lesen", "Was lumina ist."],
-  fr: ["Vérifier un dépôt ou un modèle", "Vérifier un fichier SBOM", "Lire un journal de conformité SARIF", "Qu'est-ce que lumina ?"],
-  ga: ["Seiceáil stór nó samhail", "Seiceáil comhad SBOM", "Léigh logchomhad comhlíonta SARIF", "Cad é lumina ?"],
-  ja: ["リポジトリまたはモデルをチェック", "SBOM ファイルをチェック", "SARIF 適合性ログを読み込む", "lumina とは"],
-  th: ["ตรวจสอบรีโพซิทอรีหรือโมเดล", "ตรวจสอบไฟล์ SBOM", "อ่านบันทึกความสอดคล้อง SARIF", "lumina คืออะไร"],
+  de: ["Repository oder Modell prüfen", "SBOM-Datei prüfen", "SARIF-Konformitätsprotokoll lesen", "Was pitloom web ist."],
+  fr: ["Vérifier un dépôt ou un modèle", "Vérifier un fichier SBOM", "Lire un journal de conformité SARIF", "Qu'est-ce que pitloom web ?"],
+  ga: ["Seiceáil stór nó samhail", "Seiceáil comhad SBOM", "Léigh logchomhad comhlíonta SARIF", "Cad é pitloom web ?"],
+  ja: ["リポジトリまたはモデルをチェック", "SBOM ファイルをチェック", "SARIF 適合性ログを読み込む", "pitloom web とは"],
+  th: ["ตรวจสอบรีโพซิทอรีหรือโมเดล", "ตรวจสอบไฟล์ SBOM", "อ่านบันทึกความสอดคล้อง SARIF", "pitloom web คืออะไร"],
 };
 for (const [code, label] of [["de", /Deutsch/], ["fr", /Français/], ["ga", /Gaeilge/], ["ja", /日本語/], ["th", /ไทย/]]) {
   await page.getByRole("button", { name: /^[A-Z]{2}, / }).click();
@@ -888,7 +892,7 @@ check(missingKeys.length === 0, `every catalogue has every shell key ${JSON.stri
 // headings in a result, minimum text size, and the language picker's keyboard.
 await page.getByRole("button", { name: /^[A-Z]{2}, / }).click();
 await page.getByRole("option", { name: /^English/ }).click();
-const EN_TITLES = ["Check a repository or model | Lumina", "Check an SBOM file | Lumina", "Read a SARIF conformance log | Lumina", "About | Lumina"];
+const EN_TITLES = ["Check a repository or model | Pitloom Web", "Check an SBOM file | Pitloom Web", "Read a SARIF conformance log | Pitloom Web", "About | Pitloom Web"];
 const gotTitles = [], gotFocus = [];
 for (let i = 0; i < 4; i++) {
   await page.getByRole("navigation").getByRole("button").nth(i).click();
@@ -901,7 +905,7 @@ check(gotFocus.every(id => id === "main-content"), `Choosing a screen moves focu
 await page.getByRole("button", { name: /^[A-Z]{2}, / }).click();
 await page.getByRole("option", { name: /ไทย/ }).click();
 await page.getByRole("navigation").getByRole("button").nth(1).click();
-check((await page.title()) === "ตรวจสอบไฟล์ SBOM | Lumina", "Document title is translated");
+check((await page.title()) === "ตรวจสอบไฟล์ SBOM | Pitloom Web", "Document title is translated");
 check(await page.evaluate(() => document.querySelector("main h1").closest("[lang]").lang === "th"
     && document.querySelector("main p").closest("[lang]").lang === "en"
     && document.querySelector("main .example-list").closest("[lang]").lang === "en"),

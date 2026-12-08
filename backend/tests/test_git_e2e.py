@@ -102,7 +102,7 @@ def test_lumina_is_the_author_pitloom_the_tool_and_the_repository_is_untrusted(
     by_id = {e["spdxId"]: e for e in graph if "spdxId" in e}
     info = next(e for e in graph if e["type"] == "CreationInfo")
     assert [(by_id[i]["type"], by_id[i]["name"]) for i in info["createdBy"]] == [
-        ("SoftwareAgent", "Lumina")
+        ("SoftwareAgent", "Pitloom Web")
     ]
     assert [by_id[i]["name"] for i in info["createdUsing"]] == ["Pitloom"]
 
@@ -116,11 +116,11 @@ def test_every_redirect_target_goes_through_lumina_s_guard(
 
     def guard(url: str) -> None:
         seen.append(url)
-        raise GenerationError("lumina.url-private-address", f"refused {url}")
+        raise GenerationError("pitloom-web.url-private-address", f"refused {url}")
 
     with pytest.raises(GenerationError) as excinfo:
         generate_from_git(base + "/g/p", str(tmp_path / "o.json"), guard)
-    assert excinfo.value.descriptor_id == "lumina.url-private-address"
+    assert excinfo.value.descriptor_id == "pitloom-web.url-private-address"
     assert seen == [base + "/g/p.git"]
 
 
@@ -164,7 +164,7 @@ def test_the_whole_chain_gives_a_result_with_the_log_the_user_reads(base: str) -
 @pytest.mark.parametrize(
     ("url", "descriptor"),
     [
-        ("ssh://git@host/o/r.git", "lumina.url-scheme-blocked"),
+        ("ssh://git@host/o/r.git", "pitloom-web.url-scheme-blocked"),
         ("http://127.0.0.1:9/o/r", "git.clone-failed"),
     ],
 )
@@ -176,7 +176,7 @@ def test_a_refused_url_is_logged_and_shown(
 ) -> None:
     """Never silent: the user gets an error notification naming the reason,
     and the server log gets a warning."""
-    if descriptor == "lumina.url-scheme-blocked":
+    if descriptor == "pitloom-web.url-scheme-blocked":
         monkeypatch.delenv("LUMINA_ALLOW_PRIVATE_URLS")
     with caplog.at_level(logging.WARNING):
         response = generate_and_check(url, "ntia")

@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="lumina stamp">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="pitloom web stamp">
   
   
   <rect x="10" y="10" width="180" height="180" fill="#C8392A"></rect>
-  <text x="100" y="118" text-anchor="middle" class="word" font-size="48" fill="#F6F3EC">lumina</text>
-  <rect x="139" y="100" width="11" height="11" fill="#F6F3EC"></rect>
+  <text x="100" y="94" text-anchor="middle" class="word" font-size="44" fill="#F6F3EC">pitloom</text>
+  <text x="100" y="140" text-anchor="middle" class="word" font-size="44" fill="#F6F3EC">web</text>
+  <rect x="146" y="129" width="11" height="11" fill="#F6F3EC"></rect>
 </svg>

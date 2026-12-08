@@ -327,7 +327,7 @@ function ImportScreen() {
 
   return (
     <ScreenFrame eyebrow={t("nav.generate")} title={t("screen.generate.title")}
-      intro="Paste a Git repository's clone URL or a Hugging Face Hub model URL. Lumina generates an SBOM for it (server-side, with Pitloom) and checks it against the minimum elements standard you pick. You can switch the standard afterwards without generating again.">
+      intro="Paste a Git repository's clone URL or a Hugging Face Hub model URL. Pitloom Web generates an SBOM for it (server-side, with Pitloom) and checks it against the minimum elements standard you pick. You can switch the standard afterwards without generating again.">
       <StandardPicker state={standardList} value={standardId} onChange={pick} disabled={phase === "running"} />
 
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -350,7 +350,7 @@ function ImportScreen() {
 
       <p id="url-hint" style={{ margin: 0, fontSize: 12.5, color: "var(--ink-3)" }}>
         Use the repository's clone URL (the one the host's Clone button shows). To check one branch, tag or folder
-        instead, paste the address of that page; the Generator log says what Lumina read.
+        instead, paste the address of that page; the Generator log says what Pitloom Web read.
       </p>
 
       <ExampleList idPrefix="example-generate" examples={DEMO_EXAMPLES} open={examplesOpen} onOpenChange={setExamplesOpen}
@@ -377,7 +377,7 @@ function ImportScreen() {
       {phase === "done" && result && <ArtifactResult result={result} />}
 
       <MarginNote title="What gets generated?">
-        Lumina generates the SBOM on the server with{" "}
+        Pitloom Web generates the SBOM on the server with{" "}
         <a href="https://github.com/bact/pitloom" target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink)", borderBottom: "1px solid var(--ink-4)", paddingBottom: 1, textDecoration: "none" }}>Pitloom</a>{" "}
         (SPDX 3 JSON-LD). For a Git URL it shallow-clones the repository and reads its Python packaging metadata; for a Hugging Face URL it reads model metadata through the Hugging Face API &mdash; no model files are downloaded. Already have an SBOM or a SARIF log? Use <em>Upload SBOM</em> or <em>Import SARIF</em>.
       </MarginNote>

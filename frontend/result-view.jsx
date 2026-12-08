@@ -293,7 +293,7 @@ function ResultBody({ result, expanded, setExpanded, onToggle, onShow, details }
 // ─── RunLine -- which standard, which tool, which generator ──────────
 const SOURCE_NOTE = {
   "external-sarif": "a third-party SARIF producer",
-  "lumina-internal": "Lumina (the checker did not run)",
+  "lumina-internal": "Pitloom Web (the checker did not run)",
 };
 
 function RunLine({ result }) {

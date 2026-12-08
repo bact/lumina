@@ -120,16 +120,16 @@ def _check_url_text(artifact_url: str) -> str:
     resolving anything; returns the URL's host."""
     if len(artifact_url) > MAX_URL_LENGTH:
         raise GenerationError(
-            "lumina.url-too-long", f"URL is longer than {MAX_URL_LENGTH} characters."
+            "pitloom-web.url-too-long", f"URL is longer than {MAX_URL_LENGTH} characters."
         )
     try:
         parsed = urlparse(artifact_url)
         host = parsed.hostname
     except ValueError as exc:
-        raise GenerationError("lumina.url-invalid", f"Invalid URL: {exc}") from exc
+        raise GenerationError("pitloom-web.url-invalid", f"Invalid URL: {exc}") from exc
     if parsed.scheme.lower() not in _ALLOWED_SCHEMES:
         raise GenerationError(
-            "lumina.url-scheme-blocked",
+            "pitloom-web.url-scheme-blocked",
             f"URL scheme {parsed.scheme!r} is not allowed; "
             f"use http or https: '{_display_url(artifact_url)}'",
         )
@@ -167,14 +167,14 @@ def _ensure_public_http_url(artifact_url: str) -> None:
         infos = socket.getaddrinfo(host, None)
     except (socket.gaierror, UnicodeError) as exc:
         raise GenerationError(
-            "lumina.url-unresolvable",
+            "pitloom-web.url-unresolvable",
             f"Could not resolve host {host!r}: {exc}",
         ) from exc
     for info in infos:
         ip = ipaddress.ip_address(info[4][0])
         if not _is_public_ip(ip):
             raise GenerationError(
-                "lumina.url-private-address",
+                "pitloom-web.url-private-address",
                 f"Host {host!r} resolves to a non-public address ({ip}); "
                 "refusing to fetch it. The server's operator can allow a "
                 "trusted host with LUMINA_ALLOWED_PRIVATE_HOSTS.",
@@ -236,7 +236,7 @@ def generate_and_check(
     artifact_url: str, standard_id: StandardId = "ntia"
 ) -> SbomCheckResponse:
     """Generate an SBOM for *artifact_url* and check it against *standard_id*."""
-    fd, sbom_path = tempfile.mkstemp(prefix="lumina-sbom-", suffix=".spdx3.json")
+    fd, sbom_path = tempfile.mkstemp(prefix="pitloom-web-sbom-", suffix=".spdx3.json")
     os.close(fd)
     warnings: list[Notification] = []
     log = GenerationLog()
@@ -244,11 +244,11 @@ def generate_and_check(
         try:
             with _collect_warnings(warnings), recording(log):
                 _check_url_text(artifact_url)
-                note("lumina", "info", f"Generating an SBOM for {_display_url(artifact_url)}")
+                note("pitloom-web", "info", f"Generating an SBOM for {_display_url(artifact_url)}")
                 _generate(artifact_url, sbom_path)
-                note("lumina", "info", "Pitloom finished; reading the SBOM it wrote")
+                note("pitloom-web", "info", "Pitloom finished; reading the SBOM it wrote")
         except GenerationError as exc:
-            log.add("lumina", "error", f"[{exc.descriptor_id}] {exc.message}")
+            log.add("pitloom-web", "error", f"[{exc.descriptor_id}] {exc.message}")
             logger.warning(
                 "Generation failed for %s: [%s] %s",
                 _display_url(artifact_url),
@@ -323,7 +323,7 @@ def _failure_response(
         # never ran, so don't claim it as the source.
         conformance=ConformanceResult.nothing_checked(standard_id, "lumina-internal"),
         run=CheckRun(
-            tool_name="lumina",
+            tool_name="pitloom-web",
             execution_successful=False,
             notifications=[
                 Notification(

@@ -1,6 +1,6 @@
 ---
 Created: 2026-10-20
-Last-Modified: 2026-12-04
+Last-Modified: 2026-12-08
 SPDX-FileContributor: Arthit Suriyawongkul
 SPDX-FileCopyrightText: 2026-present Arthit Suriyawongkul
 SPDX-FileType: DOCUMENTATION
@@ -26,7 +26,7 @@ guide) and [deployment-options.md](deployment-options.md).
   followed hop by hop through Lumina's SSRF guard; Pitloom's log lines reach
   the generator log.
 - [x] **Generator log** and an SBOM source view (windowed for large files).
-- [x] **Author and tool**: Lumina is the SBOM's author (a software agent) and
+- [x] **Author and tool**: Pitloom Web is the SBOM's author (a software agent) and
   Pitloom its tool; needs Pitloom's software-agent supplier fix (#312).
 - [x] **Accessibility rounds** on every screen (keyboard, screen reader,
   contrast), checked by `scripts/ui-smoke.mjs` and axe-core.

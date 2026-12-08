@@ -29,8 +29,8 @@ function Icon({ name, size = 16, className = "", style = {} }) {
 // ─── Logo ───────────────────────────────────────────────────────────────
 function Logo({ size = 22 }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "baseline", fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: size, letterSpacing: "-0.028em", color: "var(--ink)", lineHeight: 1 }}>
-      lumina
+    <span style={{ display: "inline-flex", alignItems: "baseline", fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: size, letterSpacing: "-0.028em", color: "var(--ink)", lineHeight: 1, whiteSpace: "nowrap" }}>
+      pitloom web
       <span style={{ display: "inline-block", width: size * 0.22, height: size * 0.22, background: "var(--shu)", marginLeft: 2 }} />
     </span>
   );
@@ -43,7 +43,9 @@ function Button({ variant = "secondary", size = "md", icon, iconAfter, children,
     fontFamily: "inherit", fontWeight: 500, letterSpacing: "-0.005em",
     borderRadius: 4, cursor: disabled ? "not-allowed" : "pointer",
     border: "1px solid transparent", lineHeight: 1, display: "inline-flex",
-    alignItems: "center", gap: 8, transition: "background var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out)",
+    alignItems: "center", gap: 8,
+    // No colour transition: between disabled and enabled the frames in the
+    // middle fall below the 4.5:1 text contrast.
     whiteSpace: "nowrap",
   };
   const sizes = {

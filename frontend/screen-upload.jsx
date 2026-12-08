@@ -54,9 +54,9 @@ const EXAMPLE_SBOMS = [
   { subject: "tiny", file: "phi-tiny-random.spdx3.json", standard: "g7ai",
     note: "made by Pitloom from a tiny test model file" },
   { subject: "phi4", file: "phi-4.spdx3.json", standard: "g7ai",
-    note: "made by Pitloom from the Hub metadata on 2026-10-20" },
+    note: "made by Pitloom from the Hub metadata on 2026-12-08" },
   { subject: "qwengguf", file: "qwen2.5-0.5b-instruct-gguf.spdx3.json", standard: "g7ai",
-    note: "made by Pitloom from the Hub metadata on 2026-10-20" },
+    note: "made by Pitloom from the Hub metadata on 2026-12-08" },
   { subject: "chainguard", file: "chainguard-image.spdx.json", standard: "ntia",
     note: "an SPDX 2 JSON SBOM made by apko" },
 ].map(ex => ({ ...ex, key: ex.file }));
@@ -247,7 +247,7 @@ function SarifScreen() {
 
   return (
     <ScreenFrame eyebrow={t("nav.sarif")} title={t("screen.sarif.title")}
-      intro="Choose or paste a SARIF 2.1.0 log made by a conformance checker. Nothing is re-checked: Lumina reads the log's results. The standard is taken from the log's rule ids.">
+      intro="Choose or paste a SARIF 2.1.0 log made by a conformance checker. Nothing is re-checked: Pitloom Web reads the log's results. The standard is taken from the log's rule ids.">
       <FilePicker id="sarif-file" label="Choose SARIF file" accept=".sarif,.json,application/json" file={file} disabled={running}
         onChange={(f) => { setEpoch(e => e + 1); setFile(f); check.reset(); }} />
       <ExampleFiles idPrefix="example-sarif" examples={EXAMPLE_SARIFS} disabled={running} epoch={epoch}

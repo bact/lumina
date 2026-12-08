@@ -470,7 +470,7 @@ a:hover { text-decoration-color: var(--shu); }
 .gen-log-line { display: flex; gap: 12px; padding: 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .gen-log-line:hover { background: var(--paper); }
 .gen-log-time { flex: 0 0 4.5ch; text-align: right; color: var(--ink-3); user-select: none; }
-.gen-log-src { flex: 0 0 7ch; color: var(--ink-3); user-select: none; }
+.gen-log-src { flex: 0 0 11ch; white-space: nowrap; color: var(--ink-3); user-select: none; }
 .gen-log-level { flex: 0 0 7ch; color: var(--ink-3); user-select: none; }
 .gen-log-msg { flex: 1 1 auto; min-width: 0; }
 .gen-log-line--warning .gen-log-level, .gen-log-line--warning .gen-log-msg { color: var(--syntax-number); }

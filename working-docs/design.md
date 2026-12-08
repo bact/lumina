@@ -1,6 +1,6 @@
 ---
 Created: 2026-05-26
-Last-Modified: 2026-11-06
+Last-Modified: 2026-12-08
 SPDX-FileContributor: Arthit Suriyawongkul
 SPDX-FileCopyrightText: 2026-present Arthit Suriyawongkul
 SPDX-FileType: DOCUMENTATION
@@ -9,7 +9,8 @@ SPDX-License-Identifier: CC0-1.0
 
 # Lumina design
 
-Lumina is a web-based software bill of materials (SBOM) conformance checker.
+Lumina (the site calls itself Pitloom Web) is a web-based software bill of
+materials (SBOM) conformance checker.
 For a chosen minimum elements standard it shows, rule by rule, whether the SBOM has the
 property each rule asks for. "Present" means the property exists, not that its
 value is right. The web UI shows only what the API returns; it has no sample
@@ -154,7 +155,7 @@ SbomSource
   line_count    : int                 # "\n"-separated lines of display
 
 LogLine
-  source        : "lumina" | "pitloom"
+  source        : "pitloom-web" | "pitloom"
   level         : "info" | "warning" | "error"
   message       : str
   elapsed_ms    : int                 # since the generation started
@@ -211,7 +212,7 @@ and no gap is reported.
 | `pitloom.generation-failed`, `pitloom.url-unsupported` | Lumina, Mode 1 | Pitloom failed, or the URL has no host |
 | `git.clone-failed`, `git.timeout`, `git.output-too-large`, `git.too-large`, `git.not-found`, `git.offline` | Pitloom, via Mode 1 | The clone failed, exceeded 600 s, produced too much output or took more than `LUMINA_MAX_CLONE_BYTES` of disk, or `git` is missing |
 | `git.url-invalid`, `git.ref-not-found`, `git.path-not-found`, `git.no-project`, `git.too-many-redirects` | Pitloom, via Mode 1 | A refused scheme or path, a branch or folder the repository does not have, no Python project in the folder (the message names the ones below it), or too many redirects |
-| `lumina.url-too-long`, `lumina.url-invalid`, `lumina.url-scheme-blocked`, `lumina.url-unresolvable`, `lumina.url-private-address` | Lumina, Mode 1 | The URL guard refused the URL: over 2048 characters, unparsable, not http/https, unresolvable, or resolving to a non-public address (unless the operator listed the host in `LUMINA_ALLOWED_PRIVATE_HOSTS`) |
+| `pitloom-web.url-too-long`, `pitloom-web.url-invalid`, `pitloom-web.url-scheme-blocked`, `pitloom-web.url-unresolvable`, `pitloom-web.url-private-address` | Lumina, Mode 1 | The URL guard refused the URL: over 2048 characters, unparsable, not http/https, unresolvable, or resolving to a non-public address (unless the operator listed the host in `LUMINA_ALLOWED_PRIVATE_HOSTS`) |
 
 ### SBOM source and rule evidence
 
@@ -260,7 +261,7 @@ evidence.
 
 A generated result also carries `generation_log`: what the generator side did,
 in order, for a user who wants to see the working. Each line has a `source`
-(`lumina`: a step Lumina took; `pitloom`: a record Pitloom logged at INFO or
+(`pitloom-web`: a step Pitloom Web took; `pitloom`: a record Pitloom logged at INFO or
 above, including each redirect followed, the branch and folder used and every
 `git` command line), a `level` (`info`, `warning`, `error`), the `message` and `elapsed_ms`
 since the start. A failed generation keeps its log, ending with the error.
@@ -394,7 +395,7 @@ JSON SBOM, per-rule `evidence`; Mode 1 also adds `generation_log`; Mode 3 sets
     URL is checked (length, scheme, host) before it is logged, and logged with
     its credentials masked, control characters escaped and cut at 200
     characters.
-  Both record Lumina as the SBOM's author (a software agent in `createdBy`) and Pitloom as the tool (`createdUsing`); Lumina is never the scanned project's supplier.
+  Both record Pitloom Web as the SBOM's author (a software agent in `createdBy`) and Pitloom as the tool (`createdUsing`); Pitloom Web is never the scanned project's supplier.
 - **Sync model:** asynchronous via the job queue (see
   [Background job execution](#background-job-execution)). Stage 0/1 runs the
   job in-process; Stage 2 can move it to a worker without changing this
@@ -406,7 +407,7 @@ JSON SBOM, per-rule `evidence`; Mode 1 also adds `generation_log`; Mode 3 sets
 - **Failure surfacing:** a refused URL or a failed clone or generation does not
   fail the job; it completes `done` with `execution_successful: false`, source
   `lumina-internal`, zeroed counts, and one `error` notification
-  (`lumina.url-*`, `git.*` or `pitloom.*`, see "Notifications"). Only an
+  (`pitloom-web.url-*`, `git.*` or `pitloom.*`, see "Notifications"). Only an
   unexpected exception marks the job `error`.
 
 ### Mode 2 — SBOM upload

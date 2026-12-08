@@ -6,7 +6,7 @@
 """The log of one SBOM generation, for the user to read.
 
 While :func:`app.generate.generate_and_check` runs, everything the generator side
-did is recorded here in order: the steps Lumina took and every record Pitloom
+did is recorded here in order: the steps Pitloom Web took and every record Pitloom
 logged (INFO and above: the redirects followed, the repository, branch and
 folder named, the ``git`` command lines).  The response carries it as
 ``generation_log``; nothing is invented, and a line the generator did not
@@ -30,7 +30,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-LogSource = Literal["lumina", "pitloom"]
+LogSource = Literal["pitloom-web", "pitloom"]
 LogLevel = Literal["info", "warning", "error"]
 
 MAX_LOG_LINES = 1000
@@ -47,7 +47,7 @@ class LogLine(BaseModel):
     """One line of the generation log."""
 
     source: LogSource
-    """Who wrote it: ``lumina`` (a step Lumina took) or ``pitloom`` (a record
+    """Who wrote it: ``pitloom-web`` (a step Pitloom Web took) or ``pitloom`` (a record
     Pitloom logged)."""
     level: LogLevel
     message: str
@@ -90,7 +90,7 @@ class GenerationLog:
             # Past the limit on purpose: the user must see that lines are missing.
             self.lines.append(
                 LogLine(
-                    source="lumina",
+                    source="pitloom-web",
                     level="warning",
                     message=f"{self._dropped} more lines not shown (limit).",
                     elapsed_ms=self._elapsed_ms(),
