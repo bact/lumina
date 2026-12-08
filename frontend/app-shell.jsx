@@ -176,17 +176,19 @@ function navLabelKey(id) {
 
 function TopBar() {
   const { t } = useLocale();
+  // The site's name is not translated, so it stays out of the catalogues.
+  const title = `Pitloom Web — ${t("topbar.title")}`;
   return (
     <header role="banner" style={{
-      height: 52, display: "flex", alignItems: "center", gap: 18, padding: "0 24px",
+      minHeight: 52, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18, padding: "6px 24px",
       background: "var(--paper)", borderBottom: "1px solid var(--border)",
-      flex: "0 0 52px", position: "relative", zIndex: 4,
+      flex: "0 0 auto", position: "relative", zIndex: 4,
     }}>
-      <a href="#main-content" aria-label={t("topbar.home", { title: t("topbar.title") })} style={{
+      <a href="#main-content" aria-label={t("topbar.home", { title })} style={{
         flex: 1, minWidth: 0, color: "var(--ink)", textDecoration: "none",
         fontSize: 15, fontWeight: 500, letterSpacing: "-0.01em", lineHeight: 1.2,
       }}>
-        {t("topbar.title")}
+        {title}
       </a>
       <LanguageSwitcher />
     </header>
