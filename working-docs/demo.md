@@ -84,7 +84,7 @@ Then run the check again.
 ## 3. Warm it up (the day before, on the demo network)
 
 Run each once from the page. This confirms the URL works from that machine and
-fills caches. The page has a "Try an example" list of cards for these twenty (open
+fills caches. The page has a "Try an example" list of cards for these twenty-three (open
 at first, collapsed once you start a check; its header opens it again). A card is
 headed by the repository, model or file name; its body says what it is (the model
 file format, Safetensors, GGUF, Keras, ONNX, fastText or CRFsuite, and the parameter
@@ -103,6 +103,9 @@ the URL and picks the standard named below.
 | tanganke/clip-vit-base-patch32_emnist_letters | `https://huggingface.co/tanganke/clip-vit-base-patch32_emnist_letters` | G7 SBOM for AI | 27 of 56 present; a Keras v3 file of 2.8 MB (Keras 3.10.0); the dataset `tanganke/emnist_letters` linked by `trainedOn` and the base model `clip-vit-base-patch32` by `descendantOf`; no licence on the Hub card, so none in the SBOM; no parameter count (Pitloom reads the Hub's metadata, not the Keras file) |
 | iapp/OpenThai2.2-OCR-Text-20261127 | `https://huggingface.co/iapp/OpenThai2.2-OCR-Text-20261127` | G7 SBOM for AI | 18 of 38 present; image-to-text; model Apache-2.0; no parameter count, dataset or base model (the Hub states none); "judged by `OpenThai2.2-OCR-Text-20261127`" |
 | Qwen/Qwen2.5-0.5B-Instruct-GGUF | `https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF` | G7 SBOM for AI | 22 of 38 present; model Apache-2.0; parameter count read from the Hub's GGUF summary; a `descendantOf` link to the base model `Qwen2.5-0.5B-Instruct` (quantized) |
+| Sony/AKI-4B-phi-3.5-mini | `https://huggingface.co/Sony/AKI-4B-phi-3.5-mini` | G7 SBOM for AI | 27 of 56 present; image-text-to-text; model CC-BY-NC-4.0 (non-commercial); parameter count (4.3B) read from the Hub's Safetensors summary; the datasets `Salesforce/blip3-kale` and `Salesforce/blip3-ocr-200m` (Apache-2.0) linked by `trainedOn`; a `descendantOf` link to `siglip-so400m-patch14-384` |
+| hitachi-nlp/citras-fm | `https://huggingface.co/hitachi-nlp/citras-fm` | G7 SBOM for AI | 20 of 38 present; time-series-forecasting; model CC-BY-NC-SA-4.0 (non-commercial); parameter count (7.2M) read from the Hub's Safetensors summary; no dataset or base model |
+| sbintuitions/diafill-llm-jp-3.1-13b-instruct4 | `https://huggingface.co/sbintuitions/diafill-llm-jp-3.1-13b-instruct4` | G7 SBOM for AI | 25 of 38 present; text-generation, Japanese description; model Apache-2.0; PyTorch `.bin` files, so no parameter count; a `descendantOf` link to `llm-jp-3.1-13b-instruct4` |
 | bact/sentimentdemo | `https://github.com/bact/sentimentdemo` | G7 SBOM for AI | 22 of 38 |
 | PyThaiNLP/pythainlp (about 12 s) | `https://github.com/PyThaiNLP/pythainlp` | G7 SBOM for AI | 22 of 38; three ONNX and five CRFsuite models |
 | pythainlp/pythainlp, GitLab (about 18 s) | `https://gitlab.com/pythainlp/pythainlp` | G7 SBOM for AI | 27 of 38 present; three ONNX models; a GitLab mirror of the project above |
