@@ -29,28 +29,31 @@ const { useState: _useSE, useRef: _useRefE } = React;
 // writes them in the repository path, without the host (the source line names
 // it) or the host's own decorations: no SourceHut "~", no "rep/" install path.
 const EXAMPLE_SUBJECTS = {
-  distilbert: { kind: "model", name: "distilbert/distilbert-base-cased-distilled-squad", format: "Safetensors", size: "65M", extra: "with a dataset", source: "Hugging Face" },
-  phi4:       { kind: "model", name: "microsoft/phi-4", format: "Safetensors", size: "14.7B", source: "Hugging Face" },
-  mistral:    { kind: "model", name: "mistralai/Mistral-Small-4-119B-2603", format: "Safetensors", size: "119B", source: "Hugging Face" },
-  granite:    { kind: "model", name: "ibm-granite/granite-4.2-30b", format: "Safetensors", size: "29.3B", source: "Hugging Face" },
-  sony:       { kind: "model", name: "sonyinteractive/grooming-risk-classifier", format: "Safetensors", size: "303M", source: "Hugging Face" },
-  openjai:    { kind: "model", name: "JTS-AI/OpenJAI-v1.0-14B", format: "Safetensors", size: "14.8B", source: "Hugging Face" },
-  qwengguf:   { kind: "model", name: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", format: "GGUF", size: "630M", source: "Hugging Face" },
-  mage:       { kind: "model", name: "microsoft/Mage-VL-Cowork", format: "Safetensors", size: "4.7B", source: "Hugging Face" },
-  emnist:     { kind: "model", name: "tanganke/clip-vit-base-patch32_emnist_letters", format: "Keras v3", extra: "with a dataset and a base model", source: "Hugging Face" },
-  ocr:        { kind: "model", name: "iapp/OpenThai2.2-OCR-Text-20261127", format: "ONNX", extra: "Thai and English OCR", source: "Hugging Face" },
+  distilbert: { kind: "model", name: "distilbert/distilbert-base-cased-distilled-squad", format: "Safetensors", size: "65M", extra: "with a dataset", source: "Hugging Face", look: "the dataset's own licence" },
+  phi4:       { kind: "model", name: "microsoft/phi-4", format: "Safetensors", size: "14.7B", source: "Hugging Face", look: "no dataset linked" },
+  mistral:    { kind: "model", name: "mistralai/Mistral-Small-4-119B-2603", format: "Safetensors", size: "119B", source: "Hugging Face", look: "no dataset; the largest here" },
+  granite:    { kind: "model", name: "ibm-granite/granite-4.2-30b", format: "Safetensors", size: "29.3B", source: "Hugging Face", look: "a descendantOf base model" },
+  sony:       { kind: "model", name: "sonyinteractive/grooming-risk-classifier", format: "Safetensors", size: "303M", source: "Hugging Face", look: "the text-classification domain" },
+  openjai:    { kind: "model", name: "JTS-AI/OpenJAI-v1.0-14B", format: "Safetensors", size: "14.8B", source: "Hugging Face", look: "the text-generation domain" },
+  qwengguf:   { kind: "model", name: "Qwen/Qwen2.5-0.5B-Instruct-GGUF", format: "GGUF", size: "630M", source: "Hugging Face", look: "the parameter count read from GGUF" },
+  aki:        { kind: "model", name: "Sony/AKI-4B-phi-3.5-mini", format: "Safetensors", size: "4.3B", extra: "with two datasets and a base model", source: "Hugging Face", look: "dataset licences differ from the model's" },
+  citras:     { kind: "model", name: "hitachi-nlp/citras-fm", format: "Safetensors", size: "7.2M", extra: "time series forecasting", source: "Hugging Face", look: "a non-commercial licence" },
+  diafill:    { kind: "model", name: "sbintuitions/diafill-llm-jp-3.1-13b-instruct4", format: "PyTorch", extra: "Japanese dialogue, with a base model", source: "Hugging Face", look: "no parameter count" },
+  mage:       { kind: "model", name: "microsoft/Mage-VL-Cowork", format: "Safetensors", size: "4.7B", source: "Hugging Face", look: "a descendantOf base model" },
+  emnist:     { kind: "model", name: "tanganke/clip-vit-base-patch32_emnist_letters", format: "Keras v3", extra: "with a dataset and a base model", source: "Hugging Face", look: "no licence, no parameter count" },
+  ocr:        { kind: "model", name: "iapp/OpenThai2.2-OCR-Text-20261127", format: "ONNX", extra: "Thai and English OCR", source: "Hugging Face", look: "no dataset or base model either" },
   tiny:       { kind: "model", name: "phi-tiny-random", format: "Safetensors", size: "80K", source: "a local file" },
-  sentiment:  { kind: "project", name: "bact/sentimentdemo", models: "fastText model", source: "GitHub" },
-  pythainlp:  { kind: "project", name: "PyThaiNLP/pythainlp", models: "ONNX and CRFsuite models", source: "GitHub" },
-  pythainlpgl:{ kind: "project", name: "pythainlp/pythainlp", models: "ONNX models", source: "GitLab" },
-  olmocr:     { kind: "project", name: "graemeconradie/olmocr", models: "no AI model", source: "Codeberg" },
-  piper:      { kind: "project", name: "tazz4843/piper1-gpl", models: "no AI model", source: "Codeberg" },
-  amp:        { kind: "project", name: "andrewpeterson/amp", models: "no AI model", source: "Bitbucket" },
-  halo:       { kind: "project", name: "awetzel/halo_analysis", models: "no AI model", source: "Bitbucket" },
-  srhtcore:   { kind: "project", name: "sircmpwn/core.sr.ht", models: "no AI model", source: "SourceHut" },
-  flask:      { kind: "project", name: "pallets/flask", models: "no AI model", source: "GitHub" },
-  etsisdk:    { kind: "project", name: "ocf/sdk", models: "no AI model", source: "ETSI GitLab" },
-  chainguard: { kind: "image", name: "Chainguard image", source: "Chainguard (apko)" },
+  sentiment:  { kind: "project", name: "bact/sentimentdemo", models: "fastText model", source: "GitHub", look: "the model file's hash" },
+  pythainlp:  { kind: "project", name: "PyThaiNLP/pythainlp", models: "ONNX and CRFsuite models", source: "GitHub", look: "eight model files; about 12 s" },
+  pythainlpgl:{ kind: "project", name: "pythainlp/pythainlp", models: "ONNX models", source: "GitLab", look: "the GitHub project, via GitLab" },
+  olmocr:     { kind: "project", name: "graemeconradie/olmocr", models: "no AI model", source: "Codeberg", look: "a large dependency tree" },
+  piper:      { kind: "project", name: "tazz4843/piper1-gpl", models: "no AI model", source: "Codeberg", look: "a GPL-2.0-or-later licence" },
+  amp:        { kind: "project", name: "andrewpeterson/amp", models: "no AI model", source: "Bitbucket", look: "built with meson-python" },
+  halo:       { kind: "project", name: "awetzel/halo_analysis", models: "no AI model", source: "Bitbucket", look: "astronomy research code" },
+  srhtcore:   { kind: "project", name: "sircmpwn/core.sr.ht", models: "no AI model", source: "SourceHut", look: "a host other than GitHub" },
+  flask:      { kind: "project", name: "pallets/flask", models: "no AI model", source: "GitHub", look: "a baseline: plain Python, no AI" },
+  etsisdk:    { kind: "project", name: "ocf/sdk", models: "no AI model", source: "ETSI GitLab", look: "a self-hosted GitLab server" },
+  chainguard: { kind: "image", name: "Chainguard image", source: "Chainguard (apko)", look: "SPDX 2, not SPDX 3" },
 };
 const EXAMPLE_GROUPS = [
   { kind: "model", label: "Models" },
@@ -78,7 +81,9 @@ function ExampleList({ idPrefix, examples, open, onOpenChange, disabled, onChoos
   // them, Home and End go to the first and last.
   const regionRef = _useRefE(null);
   const [active, setActive] = _useSE(0);
-  const ordered = EXAMPLE_GROUPS.flatMap(g => examples.filter(ex => EXAMPLE_SUBJECTS[ex.subject].kind === g.kind));
+  const inGroup = (g) => examples.filter(ex => EXAMPLE_SUBJECTS[ex.subject].kind === g.kind)
+    .sort((x, y) => EXAMPLE_SUBJECTS[x.subject].name.localeCompare(EXAMPLE_SUBJECTS[y.subject].name, "en", { sensitivity: "base" }));
+  const ordered = EXAMPLE_GROUPS.flatMap(inGroup);
   function move(event, from) {
     const cards = [...regionRef.current.querySelectorAll(".example-card")];
     let to = null;
@@ -117,7 +122,7 @@ function ExampleList({ idPrefix, examples, open, onOpenChange, disabled, onChoos
             <div key={g.kind} className="example-group">
               <div id={gid} className="example-group-label">{g.label}</div>
               <ul className="example-grid" aria-labelledby={gid} aria-describedby={hintId}>
-                {examples.filter(ex => EXAMPLE_SUBJECTS[ex.subject].kind === g.kind).map(ex => {
+                {inGroup(g).map(ex => {
                   const s = EXAMPLE_SUBJECTS[ex.subject], at = ordered.indexOf(ex);
                   return (
                     <li key={ex.key}>
@@ -130,6 +135,7 @@ function ExampleList({ idPrefix, examples, open, onOpenChange, disabled, onChoos
                         </span>
                         <span className="example-card-body">
                           <span className="example-what">{exampleWhat(ex.subject)}</span>
+                          {s.look && <span className="example-look">Look for: {s.look}</span>}
                           <span className="example-source">From {s.source}</span>
                         </span>
                       </button>

@@ -454,7 +454,10 @@ check(await page.getByRole("region", { name: /^Try an example/ }).count() === 1
   "Generate & check: the examples are a named region and the choice is announced");
 // The list is a grid of cards, three lines each, grouped by kind; the chosen card is marked.
 const grid = await page.evaluate(() => [...document.querySelectorAll("#example-generate-region .example-card")].map(c => !!c.querySelector(".example-card-head .example-name") && !!c.querySelector(".example-card-body .example-what") && c.querySelector(".example-card-body .example-source").textContent.startsWith("From ") && !c.querySelector(".example-tag")));
-check(grid.length === 20 && grid.every(Boolean), `Generate & check: twenty cards, name as heading, what it is and source in the body, no standard (${grid.length})`);
+check(grid.length === 23 && grid.every(Boolean), `Generate & check: twenty-three cards, name as heading, what it is and source in the body, no standard (${grid.length})`);
+// Each card's hint stays very short: at most ten words, "Look for:" included.
+const hints = await page.evaluate(() => [...document.querySelectorAll("#example-generate-region .example-look")].map(e => e.textContent.trim().split(/\s+/).length));
+check(hints.length === 23 && hints.every(n => n <= 10), `Generate & check: every card has a "Look for:" hint of at most ten words (${hints.length} hints, longest ${Math.max(...hints)})`);
 // A model whose SBOM holds no parameter count (the Keras file) shows none, rather than an invented one.
 const whatOf = (url) => card(url).locator(".example-what").innerText();
 check(await whatOf("https://huggingface.co/tanganke/clip-vit-base-patch32_emnist_letters") === "Keras v3 model · with a dataset and a base model"
@@ -493,7 +496,7 @@ check(below.top > before.top && Math.abs(below.left - before.left) < 40, "Genera
 await page.keyboard.press("ArrowUp");
 check(await focusedKey() === PHI, "Generate & check: ArrowUp moves back up");
 await page.keyboard.press("End");
-check(await focusedKey() === "https://labs.etsi.org/rep/ocf/sdk", "Generate & check: End moves to the last card");
+check(await focusedKey() === "https://codeberg.org/tazz4843/piper1-gpl", "Generate & check: End moves to the last card");
 await page.keyboard.press("Home");
 check(await focusedKey() === "https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad", "Generate & check: Home moves to the first card");
 check(await page.evaluate(() => [...document.querySelectorAll("#example-generate-region .example-card")].filter(c => c.tabIndex === 0).length) === 1, "Generate & check: the arrow keys keep one tab stop");
