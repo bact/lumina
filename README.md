@@ -5,7 +5,7 @@ SPDX-FileType: DOCUMENTATION
 SPDX-License-Identifier: CC0-1.0
 ---
 
-# Lumina
+# Pitloom Web
 
 The code of **Pitloom Web** (<https://pitloom.web.app/>), a web demo for the
 [Pitloom] software bill of materials (SBOM) generator.
