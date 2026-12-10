@@ -19,7 +19,7 @@ pitloom[ai,content-type]==0.25.2
 # Licence database and SPDX licence-id matching, used by Pitloom (it requires
 # licenseid>=0.10.1,<0.11); pinned exactly here for reproducible builds. Lumina
 # itself does not import it.
-licenseid==0.10.1
+licenseid==0.10.2
 
 # SPDX 2 support of the checker (it requires spdx-tools>=0.8.5); pinned exactly
 # here for reproducible builds. Lumina itself does not import it.
