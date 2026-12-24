@@ -7,5 +7,5 @@
 # requirements.txt (and out of the production Docker image).
 pytest==9.2.0
 pylint==4.2.0
-mypy==2.4.1
+mypy==2.5.0
 httpx==0.29.0  # FastAPI TestClient
