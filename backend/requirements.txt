@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Web framework
-fastapi==0.166.0
-uvicorn[standard]==0.58.0
+fastapi==0.168.1
 python-multipart==0.0.37  # required by FastAPI for Form / File uploads
+uvicorn[standard]==0.58.0
 
 # SBOM generation (artefact-URL input)
 # Generates SPDX 3 JSON-LD from a Git repository URL or a Hugging Face Hub model.
@@ -19,7 +19,7 @@ pitloom[ai,content-type]==0.25.2
 # Licence database and SPDX licence-id matching, used by Pitloom (it requires
 # licenseid>=0.10.1,<0.11); pinned exactly here for reproducible builds. Lumina
 # itself does not import it.
-licenseid==0.10.3
+licenseid==0.10.5
 
 # SPDX 2 support of the checker (it requires spdx-tools>=0.8.5); pinned exactly
 # here for reproducible builds. Lumina itself does not import it.
