@@ -123,8 +123,8 @@ dependency's version from its environment only when a lock file holds it, so
 some counts fell; the notes below are the history of earlier releases.
 
 Every row was measured on 2026-11-28 with Pitloom 0.25.1 and LicenseID 0.10.0,
-and on 2026-12-04 with Pitloom 0.25.2 (the release this guide pins) and LicenseID
-0.10.1 (the release it pins), which changed none of them. The OpenThai OCR row
+and on 2026-12-04 with Pitloom 0.25.2 and LicenseID
+0.10.1, which changed none of them. The OpenThai OCR row
 was moved to `OpenThai2.2-OCR-Text-20261127` (same counts as 2.1). Pitloom 0.25
 links a dependency's licence with `hasDeclaredLicense` (what the package states)
 where 0.24 used `hasConcludedLicense`: the CISA 2026 component licence rule is
