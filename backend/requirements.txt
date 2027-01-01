@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Web framework
-fastapi==0.168.1
+fastapi==0.170.9
 python-multipart==0.0.37  # required by FastAPI for Form / File uploads
 uvicorn[standard]==0.58.0
 
@@ -14,12 +14,12 @@ uvicorn[standard]==0.58.0
 # The extras are the readers for the tier-1 model formats and for Hub models;
 # without one, a model file in a cloned repository is read without
 # its format reader.
-pitloom[ai,content-type]==0.25.2
+pitloom[ai,content-type]==0.26.1
 
 # Licence database and SPDX licence-id matching, used by Pitloom (it requires
-# licenseid>=0.10.1,<0.11); pinned exactly here for reproducible builds. Lumina
+# licenseid>=0.11.3,<0.12); pinned exactly here for reproducible builds. Lumina
 # itself does not import it.
-licenseid==0.10.5
+licenseid==0.11.3
 
 # SPDX 2 support of the checker (it requires spdx-tools>=0.8.5); pinned exactly
 # here for reproducible builds. Lumina itself does not import it.
